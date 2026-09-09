@@ -1,0 +1,28 @@
+--- 1. CÁLCULOS GLOBALES PARA DEMOSTRACIÓN 'A MANO' ---
+Total_Atenciones: 60000
+Suma_DocServiceTime: 801776
+Suma_DocWaitTime: 13598101
+Suma_TotalTimeInHospital: 14605207
+Media_DocServiceTime_Manual: 13.36
+Media_DocWaitTime_Manual: 226.64
+Media_TotalTime_Manual: 243.42
+
+--- 2. RESUMEN GENERAL POR ESCENARIO ---
+             Scenario  NumDoctors  PeakLimit  Pacientes_Total  Avg_DocWaitTime  Max_DocWaitTime  Avg_DocServiceTime  Avg_TotalTime
+Baseline_2Doc_240Peak           2        240            10000         175.6378              472             13.3799       192.3887
+          Peak_120Min           2        120            10000         146.2724              466             13.3479       162.9742
+          Peak_360Min           2        360            10000         198.2444              613             13.4237       215.0620
+        Staffing_1Doc           1        240            10000         836.9827             1726             13.3335       853.3186
+        Staffing_3Doc           3        240            10000           2.6172               76             13.3409        19.6397
+        Staffing_4Doc           4        240            10000           0.0556                7             13.3517        17.1375
+
+--- 3. ANÁLISIS SEGÚN PRIORIDAD DE PACIENTES ---
+ Priority  Cantidad_Pacientes  Avg_DocWaitTime  Avg_TotalTime
+        1               39180       342.308627     359.086447
+        2               17934         9.847050      26.665886
+        3                2886         3.413721      20.088011
+
+--- 4. COMPARATIVA SEGÚN DEMANDA (PEAK VS NON-PEAK) ---
+        Condicion  Cantidad_Pacientes  Avg_DocWaitTime  Avg_TotalTime
+Normal (Non-Peak)               43409       256.266028     273.027805
+      Pico (Peak)               16591       149.107890     165.954011
