@@ -1,3 +1,4 @@
+      (.venv) martin@MartinSimon:~/proyectos/simulacion$ python3 math.py
 --- 1. CÁLCULOS GLOBALES PARA DEMOSTRACIÓN 'A MANO' ---
 Total_Atenciones: 60000
 Suma_DocServiceTime: 801776

@@ -2,13 +2,13 @@ import pandas as pd
 
 
 def cargar_datos(ruta_csv):
-  """Carga el dataset de la simulación de la guardia médica desde un archivo CSV."""
+  """Carga el dataset de la simulación desde el archivo CSV con la nueva estructura."""
   df = pd.read_csv(ruta_csv)
   return df
 
 
 def calcular_totales_manuales(df):
-  """Calcula totales globales y sumatorias (conteos y sumas de duraciones)
+  """Calcula totales globales, conteos y sumas de duraciones
 
   para respaldar demostraciones y cálculos 'a mano' en el informe.
   """
@@ -40,9 +40,9 @@ def calcular_totales_manuales(df):
 
 
 def calcular_metricas_por_escenario(df):
-  """Agrupa el dataset por Escenario y cantidad de médicos,
+  """Agrupa el dataset por Escenario, cantidad de médicos y PeakLimit,
 
-  calculando los promedios de tiempo de espera, servicio y permanencia total.
+  calculando los promedios y máximos de las variables de respuesta.
   """
   resumen = (
       df.groupby(["Scenario", "NumDoctors", "PeakLimit"])
@@ -93,7 +93,7 @@ def analizar_por_pico_demanda(df):
 
 
 if __name__ == "__main__":
-  ruta_archivo = "hospital_sim_6_scenarios.csv"
+  ruta_archivo = "hospital_dataset.csv"
 
   try:
     datos = cargar_datos(ruta_archivo)
