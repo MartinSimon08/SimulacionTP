@@ -1,0 +1,34 @@
+% Tabla generada automáticamente
+\begin{table}[H]
+  \centering
+  \small
+  \begin{tabular}{lcccc}
+    \toprule
+    Variable & Dist & BIC & KS & Estab \
+    \midrule
+    Tiempos entre Llegadas (s) & invgamma & -23846.8 & 0.1457 & 0.021 \
+    Tasas de Comisión (sats/byte) & johnsonsu & 39774.1 & 0.1091 & 0.022 \
+    size_bytes (único) & johnsonsu & 189801.8 & 0.1503 & 0.183 \
+    size_bytes mezcla & mezcla2 & 156397.1 & -- & -- \
+    \bottomrule
+  \end{tabular}
+  \caption{Resumen de modelos seleccionados.}
+  \label{tab:modelos_resumen}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \small
+  \begin{tabular}{lcccccc}
+    \toprule
+    Cuantil & Emp & Único & Err(U) & Mezcla & Err(M) \
+    \midrule
+    90\% & 501.00 & 629.45 & 0.256 & 328.19 & 0.345 \
+    95\% & 760.20 & 960.04 & 0.263 & 869.23 & 0.143 \
+    99\% & 2695.04 & 2390.74 & 0.113 & 51140.12 & 17.976 \
+    99\% & 8811.80 & 3421.28 & 0.612 & 51140.12 & 4.804 \
+    \bottomrule
+  \end{tabular}
+  \caption{Cuantiles empíricos vs modelos (errores relativos).}
+  \label{tab:cuantiles_modelos}
+\end{table}

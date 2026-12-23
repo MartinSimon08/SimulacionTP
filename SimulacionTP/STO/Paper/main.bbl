@@ -1,0 +1,949 @@
+% $ biblatex auxiliary file $
+% $ biblatex bbl format version 3.3 $
+% Do not modify the above lines!
+%
+% This is an auxiliary file used by the 'biblatex' package.
+% This file may safely be deleted. It will be recreated by
+% biber as required.
+%
+\begingroup
+\makeatletter
+\@ifundefined{ver@biblatex.sty}
+  {\@latex@error
+     {Missing 'biblatex' package}
+     {The bibliography requires the 'biblatex' package.}
+      \aftergroup\endinput}
+  {}
+\endgroup
+
+
+\refsection{0}
+  \datalist[entry]{nyt/apasortcite//global/global/global}
+    \entry{akaike1974new}{article}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=a9482d81bf0654208860e574639f7bf0}{%
+           family={Akaike},
+           familyi={A\bibinitperiod},
+           given={Hirotugu},
+           giveni={H\bibinitperiod},
+           givenun=0}}%
+      }
+      \list{publisher}{1}{%
+        {IEEE}%
+      }
+      \strng{namehash}{a9482d81bf0654208860e574639f7bf0}
+      \strng{fullhash}{a9482d81bf0654208860e574639f7bf0}
+      \strng{fullhashraw}{a9482d81bf0654208860e574639f7bf0}
+      \strng{bibnamehash}{a9482d81bf0654208860e574639f7bf0}
+      \strng{authorbibnamehash}{a9482d81bf0654208860e574639f7bf0}
+      \strng{authornamehash}{a9482d81bf0654208860e574639f7bf0}
+      \strng{authorfullhash}{a9482d81bf0654208860e574639f7bf0}
+      \strng{authorfullhashraw}{a9482d81bf0654208860e574639f7bf0}
+      \field{sortinit}{A}
+      \field{sortinithash}{2f401846e2029bad6b3ecc16d50031e2}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{IEEE Transactions on Automatic Control}
+      \field{number}{6}
+      \field{title}{A new look at the statistical model identification}
+      \field{volume}{19}
+      \field{year}{1974}
+      \field{pages}{716\bibrangedash 723}
+      \range{pages}{8}
+    \endentry
+    \entry{burnham2002model}{book}{}{}
+      \name{author}{2}{}{%
+        {{un=0,uniquepart=base,hash=b0c95b47a095e05a82949d66da9b76ae}{%
+           family={Burnham},
+           familyi={B\bibinitperiod},
+           given={Kenneth\bibnamedelima P},
+           giveni={K\bibinitperiod\bibinitdelim P\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=9dcae0a4f92c194d22d9b6defb776251}{%
+           family={Anderson},
+           familyi={A\bibinitperiod},
+           given={David\bibnamedelima R},
+           giveni={D\bibinitperiod\bibinitdelim R\bibinitperiod},
+           givenun=0}}%
+      }
+      \list{location}{1}{%
+        {New York}%
+      }
+      \list{publisher}{1}{%
+        {Springer Science \& Business Media}%
+      }
+      \strng{namehash}{87a82364bd1af40aa1d93f6afb00b14e}
+      \strng{fullhash}{87a82364bd1af40aa1d93f6afb00b14e}
+      \strng{fullhashraw}{87a82364bd1af40aa1d93f6afb00b14e}
+      \strng{bibnamehash}{87a82364bd1af40aa1d93f6afb00b14e}
+      \strng{authorbibnamehash}{87a82364bd1af40aa1d93f6afb00b14e}
+      \strng{authornamehash}{87a82364bd1af40aa1d93f6afb00b14e}
+      \strng{authorfullhash}{87a82364bd1af40aa1d93f6afb00b14e}
+      \strng{authorfullhashraw}{87a82364bd1af40aa1d93f6afb00b14e}
+      \field{sortinit}{B}
+      \field{sortinithash}{d7095fff47cda75ca2589920aae98399}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Model selection and multimodel inference: a practical information-theoretic approach}
+      \field{year}{2002}
+    \endentry
+    \entry{cohen1988statistical}{book}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=eaad07ee1c6ef93a9308150f12c3c2eb}{%
+           family={Cohen},
+           familyi={C\bibinitperiod},
+           given={Jacob},
+           giveni={J\bibinitperiod},
+           givenun=0}}%
+      }
+      \list{location}{1}{%
+        {Hillsdale, NJ}%
+      }
+      \list{publisher}{1}{%
+        {Lawrence Erlbaum Associates}%
+      }
+      \strng{namehash}{eaad07ee1c6ef93a9308150f12c3c2eb}
+      \strng{fullhash}{eaad07ee1c6ef93a9308150f12c3c2eb}
+      \strng{fullhashraw}{eaad07ee1c6ef93a9308150f12c3c2eb}
+      \strng{bibnamehash}{eaad07ee1c6ef93a9308150f12c3c2eb}
+      \strng{authorbibnamehash}{eaad07ee1c6ef93a9308150f12c3c2eb}
+      \strng{authornamehash}{eaad07ee1c6ef93a9308150f12c3c2eb}
+      \strng{authorfullhash}{eaad07ee1c6ef93a9308150f12c3c2eb}
+      \strng{authorfullhashraw}{eaad07ee1c6ef93a9308150f12c3c2eb}
+      \field{sortinit}{C}
+      \field{sortinithash}{4d103a86280481745c9c897c925753c0}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{edition}{2nd}
+      \field{title}{Statistical Power Analysis for the Behavioral Sciences}
+      \field{year}{1988}
+    \endentry
+    \entry{efron1993introduction}{book}{}{}
+      \name{author}{2}{}{%
+        {{un=0,uniquepart=base,hash=5470455fc7dceb3ccf6db38cb22a113d}{%
+           family={Efron},
+           familyi={E\bibinitperiod},
+           given={Bradley},
+           giveni={B\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=678c48302939b4b85d5ad2d85319617a}{%
+           family={Tibshirani},
+           familyi={T\bibinitperiod},
+           given={Robert\bibnamedelima J},
+           giveni={R\bibinitperiod\bibinitdelim J\bibinitperiod},
+           givenun=0}}%
+      }
+      \list{location}{1}{%
+        {New York}%
+      }
+      \list{publisher}{2}{%
+        {Chapman}%
+        {Hall/CRC}%
+      }
+      \strng{namehash}{5c03685c9f7f37796bba48432d40df61}
+      \strng{fullhash}{5c03685c9f7f37796bba48432d40df61}
+      \strng{fullhashraw}{5c03685c9f7f37796bba48432d40df61}
+      \strng{bibnamehash}{5c03685c9f7f37796bba48432d40df61}
+      \strng{authorbibnamehash}{5c03685c9f7f37796bba48432d40df61}
+      \strng{authornamehash}{5c03685c9f7f37796bba48432d40df61}
+      \strng{authorfullhash}{5c03685c9f7f37796bba48432d40df61}
+      \strng{authorfullhashraw}{5c03685c9f7f37796bba48432d40df61}
+      \field{sortinit}{E}
+      \field{sortinithash}{8da8a182d344d5b9047633dfc0cc9131}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{An Introduction to the Bootstrap}
+      \field{year}{1993}
+    \endentry
+    \entry{johnson1949systems}{article}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=42134aac82ec7ee488d5679523870362}{%
+           family={Johnson},
+           familyi={J\bibinitperiod},
+           given={Norman\bibnamedelima L.},
+           giveni={N\bibinitperiod\bibinitdelim L\bibinitperiod},
+           givenun=0}}%
+      }
+      \list{publisher}{1}{%
+        {Oxford University Press}%
+      }
+      \strng{namehash}{42134aac82ec7ee488d5679523870362}
+      \strng{fullhash}{42134aac82ec7ee488d5679523870362}
+      \strng{fullhashraw}{42134aac82ec7ee488d5679523870362}
+      \strng{bibnamehash}{42134aac82ec7ee488d5679523870362}
+      \strng{authorbibnamehash}{42134aac82ec7ee488d5679523870362}
+      \strng{authornamehash}{42134aac82ec7ee488d5679523870362}
+      \strng{authorfullhash}{42134aac82ec7ee488d5679523870362}
+      \strng{authorfullhashraw}{42134aac82ec7ee488d5679523870362}
+      \field{sortinit}{J}
+      \field{sortinithash}{b2f54a9081ace9966a7cb9413811edb4}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Biometrika}
+      \field{number}{1/2}
+      \field{title}{Systems of frequency curves generated by methods of translation}
+      \field{volume}{36}
+      \field{year}{1949}
+      \field{pages}{149\bibrangedash 176}
+      \range{pages}{28}
+    \endentry
+    \entry{kass1995bayes}{article}{}{}
+      \name{author}{2}{}{%
+        {{un=0,uniquepart=base,hash=f4b02af438fca3cda11ad52753b72293}{%
+           family={Kass},
+           familyi={K\bibinitperiod},
+           given={Robert\bibnamedelima E},
+           giveni={R\bibinitperiod\bibinitdelim E\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=205b9f60128ee13642fa79b6f1330d63}{%
+           family={Raftery},
+           familyi={R\bibinitperiod},
+           given={Adrian\bibnamedelima E},
+           giveni={A\bibinitperiod\bibinitdelim E\bibinitperiod},
+           givenun=0}}%
+      }
+      \list{publisher}{1}{%
+        {Taylor \& Francis}%
+      }
+      \strng{namehash}{e61d6d710bb087e0f7f4652ba69fc053}
+      \strng{fullhash}{e61d6d710bb087e0f7f4652ba69fc053}
+      \strng{fullhashraw}{e61d6d710bb087e0f7f4652ba69fc053}
+      \strng{bibnamehash}{e61d6d710bb087e0f7f4652ba69fc053}
+      \strng{authorbibnamehash}{e61d6d710bb087e0f7f4652ba69fc053}
+      \strng{authornamehash}{e61d6d710bb087e0f7f4652ba69fc053}
+      \strng{authorfullhash}{e61d6d710bb087e0f7f4652ba69fc053}
+      \strng{authorfullhashraw}{e61d6d710bb087e0f7f4652ba69fc053}
+      \field{sortinit}{K}
+      \field{sortinithash}{c02bf6bff1c488450c352b40f5d853ab}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Journal of the American Statistical Association}
+      \field{number}{430}
+      \field{title}{Bayes factors}
+      \field{volume}{90}
+      \field{year}{1995}
+      \field{pages}{773\bibrangedash 795}
+      \range{pages}{23}
+    \endentry
+    \entry{law2014simulation}{book}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=8af2cbe47677348f03ee288fd9edec35}{%
+           family={Law},
+           familyi={L\bibinitperiod},
+           given={Averill\bibnamedelima M},
+           giveni={A\bibinitperiod\bibinitdelim M\bibinitperiod},
+           givenun=0}}%
+      }
+      \list{location}{1}{%
+        {New York}%
+      }
+      \list{publisher}{1}{%
+        {McGraw-Hill Education}%
+      }
+      \strng{namehash}{8af2cbe47677348f03ee288fd9edec35}
+      \strng{fullhash}{8af2cbe47677348f03ee288fd9edec35}
+      \strng{fullhashraw}{8af2cbe47677348f03ee288fd9edec35}
+      \strng{bibnamehash}{8af2cbe47677348f03ee288fd9edec35}
+      \strng{authorbibnamehash}{8af2cbe47677348f03ee288fd9edec35}
+      \strng{authornamehash}{8af2cbe47677348f03ee288fd9edec35}
+      \strng{authorfullhash}{8af2cbe47677348f03ee288fd9edec35}
+      \strng{authorfullhashraw}{8af2cbe47677348f03ee288fd9edec35}
+      \field{sortinit}{L}
+      \field{sortinithash}{7c47d417cecb1f4bd38d1825c427a61a}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{edition}{5th}
+      \field{title}{Simulation modeling and analysis}
+      \field{year}{2014}
+    \endentry
+    \entry{lombrozo2015segregated}{misc}{}{}
+      \name{author}{3}{}{%
+        {{un=0,uniquepart=base,hash=e9a355c6a5e31c95266d76766e9a8997}{%
+           family={Lombrozo},
+           familyi={L\bibinitperiod},
+           given={Eric},
+           giveni={E\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=9c598f2466d36cfbd350079d4f247c49}{%
+           family={Lau},
+           familyi={L\bibinitperiod},
+           given={Johnson},
+           giveni={J\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=2b412289584d398c21473720d90bf541}{%
+           family={Wuille},
+           familyi={W\bibinitperiod},
+           given={Pieter},
+           giveni={P\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{b4ec62a0b1ba78a8e796e26a3646e70f}
+      \strng{fullhash}{b38b06b5fae08e5a51e5b1c1150fdf0d}
+      \strng{fullhashraw}{b38b06b5fae08e5a51e5b1c1150fdf0d}
+      \strng{bibnamehash}{b38b06b5fae08e5a51e5b1c1150fdf0d}
+      \strng{authorbibnamehash}{b38b06b5fae08e5a51e5b1c1150fdf0d}
+      \strng{authornamehash}{b4ec62a0b1ba78a8e796e26a3646e70f}
+      \strng{authorfullhash}{b38b06b5fae08e5a51e5b1c1150fdf0d}
+      \strng{authorfullhashraw}{b38b06b5fae08e5a51e5b1c1150fdf0d}
+      \field{sortinit}{L}
+      \field{sortinithash}{7c47d417cecb1f4bd38d1825c427a61a}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{howpublished}{Bitcoin Improvement Proposal 141}
+      \field{note}{Disponible en: \url{https://github.com/bitcoin/bips/blob/master/bip-0141.mediawiki}}
+      \field{title}{Segregated Witness (Consensus layer)}
+      \field{year}{2015}
+    \endentry
+    \entry{massey1951kolmogorov}{article}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=61cfab2004dce53675c07da633f01ad1}{%
+           family={Massey\bibnamedelima Jr},
+           familyi={M\bibinitperiod\bibinitdelim J\bibinitperiod},
+           given={Frank\bibnamedelima J},
+           giveni={F\bibinitperiod\bibinitdelim J\bibinitperiod},
+           givenun=0}}%
+      }
+      \list{publisher}{1}{%
+        {Taylor \& Francis}%
+      }
+      \strng{namehash}{61cfab2004dce53675c07da633f01ad1}
+      \strng{fullhash}{61cfab2004dce53675c07da633f01ad1}
+      \strng{fullhashraw}{61cfab2004dce53675c07da633f01ad1}
+      \strng{bibnamehash}{61cfab2004dce53675c07da633f01ad1}
+      \strng{authorbibnamehash}{61cfab2004dce53675c07da633f01ad1}
+      \strng{authornamehash}{61cfab2004dce53675c07da633f01ad1}
+      \strng{authorfullhash}{61cfab2004dce53675c07da633f01ad1}
+      \strng{authorfullhashraw}{61cfab2004dce53675c07da633f01ad1}
+      \field{sortinit}{M}
+      \field{sortinithash}{4625c616857f13d17ce56f7d4f97d451}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Journal of the American Statistical Association}
+      \field{number}{253}
+      \field{title}{The Kolmogorov-Smirnov test for goodness of fit}
+      \field{volume}{46}
+      \field{year}{1951}
+      \field{pages}{68\bibrangedash 78}
+      \range{pages}{11}
+    \endentry
+    \entry{matloff2008introduction}{book}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=bff0dae3410f1a24aebecf951bc013ea}{%
+           family={Matloff},
+           familyi={M\bibinitperiod},
+           given={Norman},
+           giveni={N\bibinitperiod},
+           givenun=0}}%
+      }
+      \list{publisher}{1}{%
+        {University of California, Davis}%
+      }
+      \strng{namehash}{bff0dae3410f1a24aebecf951bc013ea}
+      \strng{fullhash}{bff0dae3410f1a24aebecf951bc013ea}
+      \strng{fullhashraw}{bff0dae3410f1a24aebecf951bc013ea}
+      \strng{bibnamehash}{bff0dae3410f1a24aebecf951bc013ea}
+      \strng{authorbibnamehash}{bff0dae3410f1a24aebecf951bc013ea}
+      \strng{authornamehash}{bff0dae3410f1a24aebecf951bc013ea}
+      \strng{authorfullhash}{bff0dae3410f1a24aebecf951bc013ea}
+      \strng{authorfullhashraw}{bff0dae3410f1a24aebecf951bc013ea}
+      \field{sortinit}{M}
+      \field{sortinithash}{4625c616857f13d17ce56f7d4f97d451}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{note}{Disponible en: \url{http://heather.cs.ucdavis.edu/~matloff/156/PLN/DESimIntro.pdf}}
+      \field{title}{Introduction to Discrete-Event Simulation and the SimPy Language}
+      \field{year}{2008}
+    \endentry
+    \entry{nakamoto2008bitcoin}{misc}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=1977190f018b398e43ede3de043de8ea}{%
+           family={Nakamoto},
+           familyi={N\bibinitperiod},
+           given={Satoshi},
+           giveni={S\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{1977190f018b398e43ede3de043de8ea}
+      \strng{fullhash}{1977190f018b398e43ede3de043de8ea}
+      \strng{fullhashraw}{1977190f018b398e43ede3de043de8ea}
+      \strng{bibnamehash}{1977190f018b398e43ede3de043de8ea}
+      \strng{authorbibnamehash}{1977190f018b398e43ede3de043de8ea}
+      \strng{authornamehash}{1977190f018b398e43ede3de043de8ea}
+      \strng{authorfullhash}{1977190f018b398e43ede3de043de8ea}
+      \strng{authorfullhashraw}{1977190f018b398e43ede3de043de8ea}
+      \field{sortinit}{N}
+      \field{sortinithash}{22369a73d5f88983a108b63f07f37084}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{note}{Whitepaper. Disponible en: \url{https://bitcoin.org/bitcoin.pdf}}
+      \field{title}{Bitcoin: A Peer-to-Peer Electronic Cash System}
+      \field{year}{2008}
+    \endentry
+    \entry{sargent2013verification}{article}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=02e7c322e659ef1d504f7253dcf6d7a0}{%
+           family={Sargent},
+           familyi={S\bibinitperiod},
+           given={Robert\bibnamedelima G},
+           giveni={R\bibinitperiod\bibinitdelim G\bibinitperiod},
+           givenun=0}}%
+      }
+      \list{organization}{1}{%
+        {IEEE}%
+      }
+      \strng{namehash}{02e7c322e659ef1d504f7253dcf6d7a0}
+      \strng{fullhash}{02e7c322e659ef1d504f7253dcf6d7a0}
+      \strng{fullhashraw}{02e7c322e659ef1d504f7253dcf6d7a0}
+      \strng{bibnamehash}{02e7c322e659ef1d504f7253dcf6d7a0}
+      \strng{authorbibnamehash}{02e7c322e659ef1d504f7253dcf6d7a0}
+      \strng{authornamehash}{02e7c322e659ef1d504f7253dcf6d7a0}
+      \strng{authorfullhash}{02e7c322e659ef1d504f7253dcf6d7a0}
+      \strng{authorfullhashraw}{02e7c322e659ef1d504f7253dcf6d7a0}
+      \field{sortinit}{S}
+      \field{sortinithash}{b164b07b29984b41daf1e85279fbc5ab}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{2013 Winter Simulations Conference (WSC)}
+      \field{title}{Verification and validation of simulation models}
+      \field{year}{2013}
+      \field{pages}{321\bibrangedash 337}
+      \range{pages}{17}
+    \endentry
+    \entry{schwarz1978estimating}{article}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=7434820123b7dda72fff7a710dc36bc0}{%
+           family={Schwarz},
+           familyi={S\bibinitperiod},
+           given={Gideon},
+           giveni={G\bibinitperiod},
+           givenun=0}}%
+      }
+      \list{publisher}{1}{%
+        {Institute of Mathematical Statistics}%
+      }
+      \strng{namehash}{7434820123b7dda72fff7a710dc36bc0}
+      \strng{fullhash}{7434820123b7dda72fff7a710dc36bc0}
+      \strng{fullhashraw}{7434820123b7dda72fff7a710dc36bc0}
+      \strng{bibnamehash}{7434820123b7dda72fff7a710dc36bc0}
+      \strng{authorbibnamehash}{7434820123b7dda72fff7a710dc36bc0}
+      \strng{authornamehash}{7434820123b7dda72fff7a710dc36bc0}
+      \strng{authorfullhash}{7434820123b7dda72fff7a710dc36bc0}
+      \strng{authorfullhashraw}{7434820123b7dda72fff7a710dc36bc0}
+      \field{sortinit}{S}
+      \field{sortinithash}{b164b07b29984b41daf1e85279fbc5ab}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{The Annals of Statistics}
+      \field{number}{2}
+      \field{title}{Estimating the dimension of a model}
+      \field{volume}{6}
+      \field{year}{1978}
+      \field{pages}{461\bibrangedash 464}
+      \range{pages}{4}
+    \endentry
+  \enddatalist
+  \datalist[entry]{nyt/global//global/global/global}
+    \entry{akaike1974new}{article}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=a9482d81bf0654208860e574639f7bf0}{%
+           family={Akaike},
+           familyi={A\bibinitperiod},
+           given={Hirotugu},
+           giveni={H\bibinitperiod},
+           givenun=0}}%
+      }
+      \list{publisher}{1}{%
+        {IEEE}%
+      }
+      \strng{namehash}{a9482d81bf0654208860e574639f7bf0}
+      \strng{fullhash}{a9482d81bf0654208860e574639f7bf0}
+      \strng{fullhashraw}{a9482d81bf0654208860e574639f7bf0}
+      \strng{bibnamehash}{a9482d81bf0654208860e574639f7bf0}
+      \strng{authorbibnamehash}{a9482d81bf0654208860e574639f7bf0}
+      \strng{authornamehash}{a9482d81bf0654208860e574639f7bf0}
+      \strng{authorfullhash}{a9482d81bf0654208860e574639f7bf0}
+      \strng{authorfullhashraw}{a9482d81bf0654208860e574639f7bf0}
+      \field{sortinit}{A}
+      \field{sortinithash}{2f401846e2029bad6b3ecc16d50031e2}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{IEEE Transactions on Automatic Control}
+      \field{number}{6}
+      \field{title}{A new look at the statistical model identification}
+      \field{volume}{19}
+      \field{year}{1974}
+      \field{pages}{716\bibrangedash 723}
+      \range{pages}{8}
+    \endentry
+    \entry{burnham2002model}{book}{}{}
+      \name{author}{2}{}{%
+        {{un=0,uniquepart=base,hash=b0c95b47a095e05a82949d66da9b76ae}{%
+           family={Burnham},
+           familyi={B\bibinitperiod},
+           given={Kenneth\bibnamedelima P},
+           giveni={K\bibinitperiod\bibinitdelim P\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=9dcae0a4f92c194d22d9b6defb776251}{%
+           family={Anderson},
+           familyi={A\bibinitperiod},
+           given={David\bibnamedelima R},
+           giveni={D\bibinitperiod\bibinitdelim R\bibinitperiod},
+           givenun=0}}%
+      }
+      \list{location}{1}{%
+        {New York}%
+      }
+      \list{publisher}{1}{%
+        {Springer Science \& Business Media}%
+      }
+      \strng{namehash}{87a82364bd1af40aa1d93f6afb00b14e}
+      \strng{fullhash}{87a82364bd1af40aa1d93f6afb00b14e}
+      \strng{fullhashraw}{87a82364bd1af40aa1d93f6afb00b14e}
+      \strng{bibnamehash}{87a82364bd1af40aa1d93f6afb00b14e}
+      \strng{authorbibnamehash}{87a82364bd1af40aa1d93f6afb00b14e}
+      \strng{authornamehash}{87a82364bd1af40aa1d93f6afb00b14e}
+      \strng{authorfullhash}{87a82364bd1af40aa1d93f6afb00b14e}
+      \strng{authorfullhashraw}{87a82364bd1af40aa1d93f6afb00b14e}
+      \field{sortinit}{B}
+      \field{sortinithash}{d7095fff47cda75ca2589920aae98399}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Model selection and multimodel inference: a practical information-theoretic approach}
+      \field{year}{2002}
+    \endentry
+    \entry{cohen1988statistical}{book}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=eaad07ee1c6ef93a9308150f12c3c2eb}{%
+           family={Cohen},
+           familyi={C\bibinitperiod},
+           given={Jacob},
+           giveni={J\bibinitperiod},
+           givenun=0}}%
+      }
+      \list{location}{1}{%
+        {Hillsdale, NJ}%
+      }
+      \list{publisher}{1}{%
+        {Lawrence Erlbaum Associates}%
+      }
+      \strng{namehash}{eaad07ee1c6ef93a9308150f12c3c2eb}
+      \strng{fullhash}{eaad07ee1c6ef93a9308150f12c3c2eb}
+      \strng{fullhashraw}{eaad07ee1c6ef93a9308150f12c3c2eb}
+      \strng{bibnamehash}{eaad07ee1c6ef93a9308150f12c3c2eb}
+      \strng{authorbibnamehash}{eaad07ee1c6ef93a9308150f12c3c2eb}
+      \strng{authornamehash}{eaad07ee1c6ef93a9308150f12c3c2eb}
+      \strng{authorfullhash}{eaad07ee1c6ef93a9308150f12c3c2eb}
+      \strng{authorfullhashraw}{eaad07ee1c6ef93a9308150f12c3c2eb}
+      \field{sortinit}{C}
+      \field{sortinithash}{4d103a86280481745c9c897c925753c0}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{edition}{2nd}
+      \field{title}{Statistical Power Analysis for the Behavioral Sciences}
+      \field{year}{1988}
+    \endentry
+    \entry{efron1993introduction}{book}{}{}
+      \name{author}{2}{}{%
+        {{un=0,uniquepart=base,hash=5470455fc7dceb3ccf6db38cb22a113d}{%
+           family={Efron},
+           familyi={E\bibinitperiod},
+           given={Bradley},
+           giveni={B\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=678c48302939b4b85d5ad2d85319617a}{%
+           family={Tibshirani},
+           familyi={T\bibinitperiod},
+           given={Robert\bibnamedelima J},
+           giveni={R\bibinitperiod\bibinitdelim J\bibinitperiod},
+           givenun=0}}%
+      }
+      \list{location}{1}{%
+        {New York}%
+      }
+      \list{publisher}{2}{%
+        {Chapman}%
+        {Hall/CRC}%
+      }
+      \strng{namehash}{5c03685c9f7f37796bba48432d40df61}
+      \strng{fullhash}{5c03685c9f7f37796bba48432d40df61}
+      \strng{fullhashraw}{5c03685c9f7f37796bba48432d40df61}
+      \strng{bibnamehash}{5c03685c9f7f37796bba48432d40df61}
+      \strng{authorbibnamehash}{5c03685c9f7f37796bba48432d40df61}
+      \strng{authornamehash}{5c03685c9f7f37796bba48432d40df61}
+      \strng{authorfullhash}{5c03685c9f7f37796bba48432d40df61}
+      \strng{authorfullhashraw}{5c03685c9f7f37796bba48432d40df61}
+      \field{sortinit}{E}
+      \field{sortinithash}{8da8a182d344d5b9047633dfc0cc9131}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{An Introduction to the Bootstrap}
+      \field{year}{1993}
+    \endentry
+    \entry{johnson1949systems}{article}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=42134aac82ec7ee488d5679523870362}{%
+           family={Johnson},
+           familyi={J\bibinitperiod},
+           given={Norman\bibnamedelima L.},
+           giveni={N\bibinitperiod\bibinitdelim L\bibinitperiod},
+           givenun=0}}%
+      }
+      \list{publisher}{1}{%
+        {Oxford University Press}%
+      }
+      \strng{namehash}{42134aac82ec7ee488d5679523870362}
+      \strng{fullhash}{42134aac82ec7ee488d5679523870362}
+      \strng{fullhashraw}{42134aac82ec7ee488d5679523870362}
+      \strng{bibnamehash}{42134aac82ec7ee488d5679523870362}
+      \strng{authorbibnamehash}{42134aac82ec7ee488d5679523870362}
+      \strng{authornamehash}{42134aac82ec7ee488d5679523870362}
+      \strng{authorfullhash}{42134aac82ec7ee488d5679523870362}
+      \strng{authorfullhashraw}{42134aac82ec7ee488d5679523870362}
+      \field{sortinit}{J}
+      \field{sortinithash}{b2f54a9081ace9966a7cb9413811edb4}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Biometrika}
+      \field{number}{1/2}
+      \field{title}{Systems of frequency curves generated by methods of translation}
+      \field{volume}{36}
+      \field{year}{1949}
+      \field{pages}{149\bibrangedash 176}
+      \range{pages}{28}
+    \endentry
+    \entry{kass1995bayes}{article}{}{}
+      \name{author}{2}{}{%
+        {{un=0,uniquepart=base,hash=f4b02af438fca3cda11ad52753b72293}{%
+           family={Kass},
+           familyi={K\bibinitperiod},
+           given={Robert\bibnamedelima E},
+           giveni={R\bibinitperiod\bibinitdelim E\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=205b9f60128ee13642fa79b6f1330d63}{%
+           family={Raftery},
+           familyi={R\bibinitperiod},
+           given={Adrian\bibnamedelima E},
+           giveni={A\bibinitperiod\bibinitdelim E\bibinitperiod},
+           givenun=0}}%
+      }
+      \list{publisher}{1}{%
+        {Taylor \& Francis}%
+      }
+      \strng{namehash}{e61d6d710bb087e0f7f4652ba69fc053}
+      \strng{fullhash}{e61d6d710bb087e0f7f4652ba69fc053}
+      \strng{fullhashraw}{e61d6d710bb087e0f7f4652ba69fc053}
+      \strng{bibnamehash}{e61d6d710bb087e0f7f4652ba69fc053}
+      \strng{authorbibnamehash}{e61d6d710bb087e0f7f4652ba69fc053}
+      \strng{authornamehash}{e61d6d710bb087e0f7f4652ba69fc053}
+      \strng{authorfullhash}{e61d6d710bb087e0f7f4652ba69fc053}
+      \strng{authorfullhashraw}{e61d6d710bb087e0f7f4652ba69fc053}
+      \field{sortinit}{K}
+      \field{sortinithash}{c02bf6bff1c488450c352b40f5d853ab}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Journal of the American Statistical Association}
+      \field{number}{430}
+      \field{title}{Bayes factors}
+      \field{volume}{90}
+      \field{year}{1995}
+      \field{pages}{773\bibrangedash 795}
+      \range{pages}{23}
+    \endentry
+    \entry{law2014simulation}{book}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=8af2cbe47677348f03ee288fd9edec35}{%
+           family={Law},
+           familyi={L\bibinitperiod},
+           given={Averill\bibnamedelima M},
+           giveni={A\bibinitperiod\bibinitdelim M\bibinitperiod},
+           givenun=0}}%
+      }
+      \list{location}{1}{%
+        {New York}%
+      }
+      \list{publisher}{1}{%
+        {McGraw-Hill Education}%
+      }
+      \strng{namehash}{8af2cbe47677348f03ee288fd9edec35}
+      \strng{fullhash}{8af2cbe47677348f03ee288fd9edec35}
+      \strng{fullhashraw}{8af2cbe47677348f03ee288fd9edec35}
+      \strng{bibnamehash}{8af2cbe47677348f03ee288fd9edec35}
+      \strng{authorbibnamehash}{8af2cbe47677348f03ee288fd9edec35}
+      \strng{authornamehash}{8af2cbe47677348f03ee288fd9edec35}
+      \strng{authorfullhash}{8af2cbe47677348f03ee288fd9edec35}
+      \strng{authorfullhashraw}{8af2cbe47677348f03ee288fd9edec35}
+      \field{sortinit}{L}
+      \field{sortinithash}{7c47d417cecb1f4bd38d1825c427a61a}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{edition}{5th}
+      \field{title}{Simulation modeling and analysis}
+      \field{year}{2014}
+    \endentry
+    \entry{lombrozo2015segregated}{misc}{}{}
+      \name{author}{3}{}{%
+        {{un=0,uniquepart=base,hash=e9a355c6a5e31c95266d76766e9a8997}{%
+           family={Lombrozo},
+           familyi={L\bibinitperiod},
+           given={Eric},
+           giveni={E\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=9c598f2466d36cfbd350079d4f247c49}{%
+           family={Lau},
+           familyi={L\bibinitperiod},
+           given={Johnson},
+           giveni={J\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=2b412289584d398c21473720d90bf541}{%
+           family={Wuille},
+           familyi={W\bibinitperiod},
+           given={Pieter},
+           giveni={P\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{b4ec62a0b1ba78a8e796e26a3646e70f}
+      \strng{fullhash}{b38b06b5fae08e5a51e5b1c1150fdf0d}
+      \strng{fullhashraw}{b38b06b5fae08e5a51e5b1c1150fdf0d}
+      \strng{bibnamehash}{b38b06b5fae08e5a51e5b1c1150fdf0d}
+      \strng{authorbibnamehash}{b38b06b5fae08e5a51e5b1c1150fdf0d}
+      \strng{authornamehash}{b4ec62a0b1ba78a8e796e26a3646e70f}
+      \strng{authorfullhash}{b38b06b5fae08e5a51e5b1c1150fdf0d}
+      \strng{authorfullhashraw}{b38b06b5fae08e5a51e5b1c1150fdf0d}
+      \field{sortinit}{L}
+      \field{sortinithash}{7c47d417cecb1f4bd38d1825c427a61a}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{howpublished}{Bitcoin Improvement Proposal 141}
+      \field{note}{Disponible en: \url{https://github.com/bitcoin/bips/blob/master/bip-0141.mediawiki}}
+      \field{title}{Segregated Witness (Consensus layer)}
+      \field{year}{2015}
+    \endentry
+    \entry{massey1951kolmogorov}{article}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=61cfab2004dce53675c07da633f01ad1}{%
+           family={Massey\bibnamedelima Jr},
+           familyi={M\bibinitperiod\bibinitdelim J\bibinitperiod},
+           given={Frank\bibnamedelima J},
+           giveni={F\bibinitperiod\bibinitdelim J\bibinitperiod},
+           givenun=0}}%
+      }
+      \list{publisher}{1}{%
+        {Taylor \& Francis}%
+      }
+      \strng{namehash}{61cfab2004dce53675c07da633f01ad1}
+      \strng{fullhash}{61cfab2004dce53675c07da633f01ad1}
+      \strng{fullhashraw}{61cfab2004dce53675c07da633f01ad1}
+      \strng{bibnamehash}{61cfab2004dce53675c07da633f01ad1}
+      \strng{authorbibnamehash}{61cfab2004dce53675c07da633f01ad1}
+      \strng{authornamehash}{61cfab2004dce53675c07da633f01ad1}
+      \strng{authorfullhash}{61cfab2004dce53675c07da633f01ad1}
+      \strng{authorfullhashraw}{61cfab2004dce53675c07da633f01ad1}
+      \field{sortinit}{M}
+      \field{sortinithash}{4625c616857f13d17ce56f7d4f97d451}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Journal of the American Statistical Association}
+      \field{number}{253}
+      \field{title}{The Kolmogorov-Smirnov test for goodness of fit}
+      \field{volume}{46}
+      \field{year}{1951}
+      \field{pages}{68\bibrangedash 78}
+      \range{pages}{11}
+    \endentry
+    \entry{matloff2008introduction}{book}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=bff0dae3410f1a24aebecf951bc013ea}{%
+           family={Matloff},
+           familyi={M\bibinitperiod},
+           given={Norman},
+           giveni={N\bibinitperiod},
+           givenun=0}}%
+      }
+      \list{publisher}{1}{%
+        {University of California, Davis}%
+      }
+      \strng{namehash}{bff0dae3410f1a24aebecf951bc013ea}
+      \strng{fullhash}{bff0dae3410f1a24aebecf951bc013ea}
+      \strng{fullhashraw}{bff0dae3410f1a24aebecf951bc013ea}
+      \strng{bibnamehash}{bff0dae3410f1a24aebecf951bc013ea}
+      \strng{authorbibnamehash}{bff0dae3410f1a24aebecf951bc013ea}
+      \strng{authornamehash}{bff0dae3410f1a24aebecf951bc013ea}
+      \strng{authorfullhash}{bff0dae3410f1a24aebecf951bc013ea}
+      \strng{authorfullhashraw}{bff0dae3410f1a24aebecf951bc013ea}
+      \field{sortinit}{M}
+      \field{sortinithash}{4625c616857f13d17ce56f7d4f97d451}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{note}{Disponible en: \url{http://heather.cs.ucdavis.edu/~matloff/156/PLN/DESimIntro.pdf}}
+      \field{title}{Introduction to Discrete-Event Simulation and the SimPy Language}
+      \field{year}{2008}
+    \endentry
+    \entry{nakamoto2008bitcoin}{misc}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=1977190f018b398e43ede3de043de8ea}{%
+           family={Nakamoto},
+           familyi={N\bibinitperiod},
+           given={Satoshi},
+           giveni={S\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{1977190f018b398e43ede3de043de8ea}
+      \strng{fullhash}{1977190f018b398e43ede3de043de8ea}
+      \strng{fullhashraw}{1977190f018b398e43ede3de043de8ea}
+      \strng{bibnamehash}{1977190f018b398e43ede3de043de8ea}
+      \strng{authorbibnamehash}{1977190f018b398e43ede3de043de8ea}
+      \strng{authornamehash}{1977190f018b398e43ede3de043de8ea}
+      \strng{authorfullhash}{1977190f018b398e43ede3de043de8ea}
+      \strng{authorfullhashraw}{1977190f018b398e43ede3de043de8ea}
+      \field{sortinit}{N}
+      \field{sortinithash}{22369a73d5f88983a108b63f07f37084}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{note}{Whitepaper. Disponible en: \url{https://bitcoin.org/bitcoin.pdf}}
+      \field{title}{Bitcoin: A Peer-to-Peer Electronic Cash System}
+      \field{year}{2008}
+    \endentry
+    \entry{sargent2013verification}{article}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=02e7c322e659ef1d504f7253dcf6d7a0}{%
+           family={Sargent},
+           familyi={S\bibinitperiod},
+           given={Robert\bibnamedelima G},
+           giveni={R\bibinitperiod\bibinitdelim G\bibinitperiod},
+           givenun=0}}%
+      }
+      \list{organization}{1}{%
+        {IEEE}%
+      }
+      \strng{namehash}{02e7c322e659ef1d504f7253dcf6d7a0}
+      \strng{fullhash}{02e7c322e659ef1d504f7253dcf6d7a0}
+      \strng{fullhashraw}{02e7c322e659ef1d504f7253dcf6d7a0}
+      \strng{bibnamehash}{02e7c322e659ef1d504f7253dcf6d7a0}
+      \strng{authorbibnamehash}{02e7c322e659ef1d504f7253dcf6d7a0}
+      \strng{authornamehash}{02e7c322e659ef1d504f7253dcf6d7a0}
+      \strng{authorfullhash}{02e7c322e659ef1d504f7253dcf6d7a0}
+      \strng{authorfullhashraw}{02e7c322e659ef1d504f7253dcf6d7a0}
+      \field{sortinit}{S}
+      \field{sortinithash}{b164b07b29984b41daf1e85279fbc5ab}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{2013 Winter Simulations Conference (WSC)}
+      \field{title}{Verification and validation of simulation models}
+      \field{year}{2013}
+      \field{pages}{321\bibrangedash 337}
+      \range{pages}{17}
+    \endentry
+    \entry{schwarz1978estimating}{article}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=7434820123b7dda72fff7a710dc36bc0}{%
+           family={Schwarz},
+           familyi={S\bibinitperiod},
+           given={Gideon},
+           giveni={G\bibinitperiod},
+           givenun=0}}%
+      }
+      \list{publisher}{1}{%
+        {Institute of Mathematical Statistics}%
+      }
+      \strng{namehash}{7434820123b7dda72fff7a710dc36bc0}
+      \strng{fullhash}{7434820123b7dda72fff7a710dc36bc0}
+      \strng{fullhashraw}{7434820123b7dda72fff7a710dc36bc0}
+      \strng{bibnamehash}{7434820123b7dda72fff7a710dc36bc0}
+      \strng{authorbibnamehash}{7434820123b7dda72fff7a710dc36bc0}
+      \strng{authornamehash}{7434820123b7dda72fff7a710dc36bc0}
+      \strng{authorfullhash}{7434820123b7dda72fff7a710dc36bc0}
+      \strng{authorfullhashraw}{7434820123b7dda72fff7a710dc36bc0}
+      \field{sortinit}{S}
+      \field{sortinithash}{b164b07b29984b41daf1e85279fbc5ab}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{The Annals of Statistics}
+      \field{number}{2}
+      \field{title}{Estimating the dimension of a model}
+      \field{volume}{6}
+      \field{year}{1978}
+      \field{pages}{461\bibrangedash 464}
+      \range{pages}{4}
+    \endentry
+  \enddatalist
+\endrefsection
+\endinput
+

@@ -1,0 +1,144 @@
+Reporte de ajuste robusto
+=========================
+Fuente CSV: mempool_data_final_20250922_110158_high.csv
+Generado: 2025-09-26 17:13:42
+Escenario: high
+Seed: 42
+
+Metodología
+===========
+- K-Fold CV: 3 (máx muestras 5000)
+- Bootstrap iteraciones: 1000 (máx muestras 12000)
+- Criterios de información: AIC, BIC, HQIC
+- Detección de overfitting: BIC extremo, KS muy bajo, inestabilidad paramétrica, CV alto
+- Segmentación: mínimo 30 por segmento, ΔBIC < -10.0
+- Búsqueda de cutoff: percentiles (55, 95), puntos 20, refinamientos 1
+
+Resumen ejecutivo
+=================
+Variable: inter_arrival_seconds
+Distribución seleccionada: invgamma
+Calidad (KS CV mean): 0.1357 (Bueno)
+AIC=-30170.59 | BIC=-30148.01 | HQIC=-30163.07
+Log-likelihood=15088.30
+Estabilidad bootstrap (CV)=0.017
+Parámetros: 0.565951, -0.00133821, 0.00880769
+Muestra utilizada: 13751
+mean: 0.2616291008653916
+median: 0.019
+std: 0.5680171962405836
+min: 0.000316
+max: 37.907489
+
+Variable: fee_rate_sats_per_byte
+Distribución seleccionada: johnsonsu
+Calidad (KS CV mean): 0.0734 (Muy Bueno)
+AIC=50875.53 | BIC=50906.31 | HQIC=50885.71
+Log-likelihood=-25433.77
+Estabilidad bootstrap (CV)=0.108
+Parámetros: -3.59146, 0.977982, 0.335296, 0.0572708
+Muestra utilizada: 16249
+mean: 2.417518161117607
+median: 1.5617
+std: 6.536973311956504
+min: 0.3184
+max: 444.3081
+
+Variable: size_bytes
+Distribución seleccionada: johnsonsu
+Calidad (KS CV mean): 0.1608 (Bueno)
+AIC=197034.94 | BIC=197065.72 | HQIC=197045.11
+Log-likelihood=-98513.47
+Estabilidad bootstrap (CV)=0.649
+Parámetros: -0.523408, 0.233263, 222.231, 0.720213
+Muestra utilizada: 16249
+mean: 529.5099390731738
+median: 226.0
+std: 2517.540062283941
+min: 139.0
+max: 96293.0
+
+size_bytes - Modelo único
+=========================
+Modelo único para size_bytes:
+Variable: size_bytes
+Distribución seleccionada: johnsonsu
+Calidad (KS CV mean): 0.1608 (Bueno)
+AIC=197034.94 | BIC=197065.72 | HQIC=197045.11
+Log-likelihood=-98513.47
+Estabilidad bootstrap (CV)=0.649
+Parámetros: -0.523408, 0.233263, 222.231, 0.720213
+Muestra utilizada: 16249
+mean: 529.5099390731738
+median: 226.0
+std: 2517.540062283941
+min: 139.0
+max: 96293.0
+
+Distribuciones evaluadas:
+1. johnsonsu | BIC=197065.72 | KS=0.1608 | CV=0.649
+2. t | BIC=204272.12 | KS=0.2720 | CV=0.016
+3. burr | BIC=204927.71 | KS=0.1791 | CV=0.902
+4. lognorm | BIC=206932.10 | KS=0.1990 | CV=0.017
+5. genpareto | BIC=210354.63 | KS=0.2284 | CV=0.241
+6. pareto | BIC=210354.63 | KS=0.2289 | CV=0.064
+7. weibull_min | BIC=217288.75 | KS=0.2911 | CV=0.179
+8. beta | BIC=222304.11 | KS=0.2255 | CV=11.255
+9. chi2 | BIC=233125.04 | KS=0.3574 | CV=0.202
+10. gamma | BIC=1370206.59 | KS=0.5235 | CV=4.112
+
+Segmentación size_bytes
+=======================
+Cutoff elegido: 241.5000
+Pesos: small=0.552, large=0.448
+Segmentos: small n=8972 | large n=7277
+Log-likelihood mezcla: -95192.88
+AIC mezcla: 190401.76 (ΔAIC=-6633.18)
+BIC mezcla: 190463.32 (ΔBIC=-6602.40)
+HQIC mezcla: 190422.10 (ΔHQIC=-6623.01)
+Decisión jerárquica: ACEPTADA
+Recomendación final: Mantener segmentación
+
+Métricas de cola:
+Cuantil | Empírico | Modelo único | Error único | Modelo mezcla | Error mezcla
+0.900 | 756.0000 | 1048.1555 | 38.64% | 719.9681 | -4.77%
+0.950 | 962.0000 | 4142.7518 | 330.64% | 1139.1541 | 18.42%
+0.990 | 3790.2000 | 73027.6555 | 1826.75% | 3174.2294 | -16.25%
+0.995 | 9617.2400 | 212377.2790 | 2108.30% | 4890.7476 | -49.15%
+
+Evaluaciones de cutoff:
+Cutoff | Score | ΔBIC | Balance | Aceptado
+235.0000 | -190692.654 | -6373.07 | 0.841 | Sí
+241.5000 | -190463.323 | -6602.40 | 0.811 | Sí
+248.0000 | -191112.685 | -5953.04 | 0.754 | Sí
+252.0000 | -191317.311 | -6748.41 | 0.737 | No
+269.0000 | -190467.549 | -6598.17 | 0.693 | Sí
+291.0000 | -184932.293 | -13133.43 | 0.655 | No
+302.0000 | -191748.115 | -5317.61 | 0.580 | Sí
+320.0000 | -193176.962 | -4888.76 | 0.526 | No
+331.0000 | -193835.497 | -4230.22 | 0.483 | No
+342.0000 | -194695.034 | -3370.69 | 0.436 | No
+352.0000 | -194483.742 | -3581.98 | 0.393 | No
+371.0000 | -186755.621 | -11310.10 | 0.357 | No
+372.0000 | -197762.660 | -303.06 | 0.332 | No
+381.0000 | -202413.891 | 4348.17 | 0.281 | No
+409.0000 | -202300.694 | 4234.97 | 0.246 | No
+471.0000 | -201787.438 | 3721.72 | 0.217 | No
+
+Estadísticas computacionales
+============================
+rows: 16249
+variables_ajustadas: 3
+segmentacion_habilitada: True
+plots_generados: True
+
+Distribuciones evaluadas
+========================
+inter_arrival_seconds: invgamma, lognorm, weibull_min, expon, rayleigh, gamma
+fee_rate_sats_per_byte: johnsonsu, lognorm, burr, pareto, genpareto, chi2, t, beta, weibull_min, gamma
+size_bytes: johnsonsu, t, burr, lognorm, genpareto, pareto, weibull_min, beta, chi2, gamma
+
+Cierre
+======
+Reporte generado automáticamente por RobustDistributionFitter.
+

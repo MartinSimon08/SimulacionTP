@@ -1,0 +1,41 @@
+==========================================================================================
+REPORTE ROBUSTO UNIFICADO - MEMPOOL BITCOIN
+==========================================================================================
+Archivo origen: mempool_data_final_20250919_054047.csv
+Fecha: 2025-09-23 00:37:34
+
+METODOLOGÍA:
+- Validación cruzada k-fold con K-S
+- Bootstrap para estabilidad de parámetros
+- Criterios de información (AIC, BIC, HQIC)
+- Detección de overfitting y fallback
+- Selección inteligente según tipo de variable
+- Segmentación opcional para size_bytes y evaluación de mezcla
+
+RESUMEN VARIABLES (ajuste único):
+• Tiempos entre Llegadas (s): INVGAMMA | BIC=-23846.82 | KS=0.1457 (Bueno)
+• Tasas de Comisión (sats/byte): JOHNSONSU | BIC=39774.12 | KS=0.1091 (Bueno)
+
+DETALLE size_bytes (modelo único):
+  Distribución: johnsonsu | BIC=189801.83 | KS=0.1503
+  Estabilidad parámetros (CV medio): 0.1830
+
+============================================================
+SEGMENTACIÓN size_bytes
+============================================================
+Cutoff: 300
+Peso segmento pequeño: 54.76%
+Peso segmento grande:  45.24%
+
+Segmento Pequeño: johnsonsu | BIC=72460.26 | KS=0.1841 | Estab=0.0198
+  Parámetros: 0.31133, 0.33132, 222.69, 0.72349
+Segmento Grande: johnsonsu | BIC=64800.67 | KS=0.5792 | Estab=0.8922
+  Parámetros: -0.85457, 0.088665, 323, 5.9647e-08
+
+MÉTRICAS MEZCLA (log-suma ponderada):
+  Log-Likelihood mezcla: -78155.08
+  AIC mezcla: 156328.16
+  BIC mezcla: 156397.06
+  ΔBIC (mezcla - único): -33404.77 (Mejor mezcla)
+
+FIN DEL REPORTE

@@ -1,0 +1,478 @@
+\documentcl\\makeat\usepackage{silence}ackage{silence}
+\WarningFilter{latex}{Label(s) may have changed}resión de warnings temporales para compilación limpia
+\usepackage{silence}presión de warnings temporales para compilación limpiaipt=paper,
+    layout=none,
+    year=2025,
+    volume=1
+]{extra/joas}
+
+% Definiciones faltantes en la clase joas
+\makeatlett\begin{figure}[htbp!]
+    \centering
+    \begin{subfigure}[b]{0.48\textwidth}
+        \includegraphics[width=\textwidth]{figures/modelo_segmentado_tam_transaccion_high.png}
+        \caption{Modelo único vs segmentación adoptada}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.48\textwidth}
+        \includegraphics[width=\textwidth]{figures/qq_exacto_segmentado_tam_transaccion_high.png}
+        \caption{Q-Q exacto de la mezcla}
+    \end{subfigure}
+    \caption{Tamaños de transacción (alta congestión): modelo único Johnson SU vs segmentación adoptada ($c=300$ bytes: Johnson SU + Pareto) con Q-Q exacto de la mezcla.}
+    \label{fig:tamanos_high}
+\end{figure}videcommand{\@author@i}{}
+\providecommand{\cup@etal}{}
+\makeatother
+
+% Supresión \begin{figure}[htbp!]
+    \centering
+    \begin{subfigure}[b]{0.48\textwidth}
+        \includegraphics[width=\textwidth]{figures/modelo_segmentado_tam_transaccion_low.png}
+        \caption{Modelo único Johnson SU vs segmentación}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.48\textwidth}
+        \includegraphics[width=\textwidth]{figures/qq_exacto_segmentado_tam_transaccion_low.png}
+        \caption{Q-Q exacto del modelo}
+    \end{subfigure}
+    \caption{Tamaños de transacción (baja congestión): modelo único Johnson SU y Q-Q exacto; incluye comparación segmentada exploratoria ($c=300$ bytes).}
+    \label{fig:tamanos}
+\end{figure>ings temporales para compilación limpia
+\usepackage{silence}
+\WarningFilter{latex}{Label(s) may have changed}
+\WarningFilter{latex}{There were undefined references}
+\WarningFilter{latex}{Reference `}
+\WarningFilter{latex}{Citation `}
+\WarningFilter{rerunfilecheck}{File `main.out' has changed}
+\WarningFilter{lastpage}{Rerun to get the references right}
+\WarningFilter{biblatex}{Please (re)run Biber}
+
+% Nota: la clase joas ya carga biblatex con estilo numeric. Se elimina la recarga para evitar conflicto.
+\addbibresource{reference.bib}
+
+% Soporte y rutas para figuras
+\usepackage{graphicx}
+\usepackage{subcaption}
+\graphicspath{{figures/}}
+% Tablas adaptables al ancho de página
+\usepackage{tabularx}
+\usepackage{array}
+% Comando auxiliar para columnas centradas y con ajuste
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+
+\title{Simulación de la Dinámica de una Mempool de Blockchain: Un Enfoque Basado en Eventos Discretos}
+
+\author{Simón Tadeo Ocampo \orcid{0009-0002-6246-9261}}
+\affiliation{Universidad Tecnológica Nacional, Av. Del Petróleo Argentino 417, Berisso, Provincia de Buenos Aires, Argentina}
+\email{simontadeoocampo@alu.frlp.utn.edu.ar}
+
+\keywords{simulación de eventos discretos; blockchain; mempool; teoría de colas; bitcoin}
+
+\begin{document}
+
+\begin{abstract}
+La tecnología blockchain ha introducido nuevos paradigmas en los sistemas distribuidos, siendo la gestión de transacciones un componente crítico para su rendimiento. Este trabajo se centra en la mempool, el área de espera para transacciones no confirmadas en blockchains como Bitcoin. A diferencia de sistemas de colas convencionales, la dinámica de la mempool es analíticamente intratable debido a su disciplina de cola por prioridad basada en comisiones, su mecanismo de servicio por lotes y sus tiempos de servicio estocásticos. Ante esta complejidad, se propone un modelo de simulación de eventos discretos como la herramienta más adecuada para su análisis. El objetivo es caracterizar el rendimiento del sistema bajo diferentes condiciones operativas, evaluando el impacto de factores como la tasa de llegada de transacciones sobre métricas clave como el tiempo de confirmación y el nivel de congestión.
+\end{abstract}
+
+
+\section{Introducción}
+
+\subsection{Contexto: La Era de los sistemas distribuidos y la tecnología Blockchain}
+La tecnología blockchain se ha consolidado como una evolución fundamental en el campo de los sistemas distribuidos, funcionando como un registro contable digital que es, por diseño, inmutable, descentralizado y compartido. Su valor trasciende la aplicación en criptomonedas, proveyendo un mecanismo para generar confianza y transparencia en redes de múltiples participantes sin requerir intermediarios centralizados. Esta capacidad ha impulsado su adopción en diversas industrias, desde la gestión de cadenas de suministro hasta las finanzas descentralizadas (DeFi). La creciente relevancia de esta tecnología justifica un análisis riguroso de sus componentes internos y de la dinámica operativa que garantiza su funcionamiento, siendo el estudio de la gestión de transacciones pendientes un aspecto crucial para comprender sus límites de rendimiento, resiliencia y escalabilidad.
+
+\subsection{Definición del sistema: La Mempool como "sala de espera" de la Blockchain}
+En el núcleo del procesamiento de transacciones de una blockchain como Bitcoin se encuentra la \textit{mempool} (\textit{memory pool}). Este componente funciona como un área de almacenamiento temporal y descentralizada donde residen las transacciones que han sido transmitidas a la red pero que todavía no han sido confirmadas en un bloque. De forma análoga, la mempool actúa como una "sala de espera" virtual, un búfer que desacopla el flujo de llegada de transacciones, a menudo impredecible, del proceso rítmico pero estocástico de confirmación por parte de los mineros. Es importante destacar que no existe una única mempool global; cada nodo completo (\textit{full node}) de la red mantiene su propia versión, que se sincroniza con el resto por medio de la propagación de transacciones.
+
+\subsection{Justificación del problema: La intratabilidad analítica de la dinámica de la Mempool}
+A primera vista, la mempool podría ser confundida con un sistema de colas convencional. Sin embargo, su dinámica operativa viola los supuestos fundamentales de los modelos de teoría de colas analíticos (como el modelo M/M/1), haciendo que dichos modelos sean inadecuados para un análisis preciso. La intratabilidad analítica del sistema surge de tres características clave:
+\begin{itemize}
+    \item \textbf{Disciplina de cola por prioridad (No-FIFO):} A diferencia de una política "First In, First Out", la mempool opera como un mercado. Los mineros, como agentes económicos, seleccionan las transacciones que maximizan su beneficio, priorizando las que posean una mayor comisión por unidad de peso (sats/vB).
+    \item \textbf{Servicio por lotes (Batch Service):} El "servidor" (el minero exitoso) no procesa transacciones de forma individual. En su lugar, agrupa un lote de las transacciones más rentables hasta llenar la capacidad máxima del bloque (4,000,000 de unidades de peso).
+    \item \textbf{Tiempos de servicio estocásticos:} El tiempo requerido para "servir" un lote (minar un bloque) es una variable aleatoria que sigue una distribución exponencial con una media de 10 minutos, una propiedad emergente del mecanismo de consenso Proof-of-Work.
+\end{itemize}
+La combinación de estas características hace que la \textit{simulación de eventos discretos} se presente como la herramienta de análisis más apropiada y potente para estudiar y comprender la dinámica de la mempool.
+
+\subsection{Objetivos del estudio}
+El objetivo general de este trabajo es desarrollar un modelo de simulación de eventos discretos de la mempool de una blockchain para caracterizar su rendimiento bajo diferentes condiciones operativas. Los objetivos específicos son:
+\begin{itemize}
+    \item Modelar el proceso de llegada de transacciones, ajustando distribuciones de probabilidad a datos empíricos.
+    \item Implementar la lógica de selección de un minero, incorporando la disciplina de cola por prioridad y la restricción de capacidad del bloque.
+    \item Simular el proceso estocástico de descubrimiento de bloques.
+    \item Evaluar el impacto de factores clave (tasa de llegada, distribución de comisiones) sobre métricas de rendimiento (tiempo de confirmación, tamaño de la mempool).
+    \item Identificar las condiciones operativas que conducen a la congestión de la red.
+\end{itemize}
+
+\section{Marco teórico}
+
+\subsection{Fundamentos de simulación de Sistemas Discretos}
+Un sistema se define por sus \textit{atributos} (propiedades) y \textit{actividades} (procesos que generan cambios). En un \textit{sistema discreto}, como el que se aborda en este estudio, las variables de estado cambian de valor de forma instantánea en puntos específicos del tiempo. La dinámica de la mempool es un ejemplo claro: el estado del sistema (el conjunto de transacciones en espera) cambia únicamente cuando ocurre un \textit{evento}: la llegada de una nueva transacción o el minado de un nuevo bloque.
+
+La evolución del modelo se gestiona mediante un \textit{reloj de simulación}. Acorde a la naturaleza del sistema, se utiliza el mecanismo de \textit{intervalos de tiempo variable}, también conocido como "avance al siguiente evento". En este método, el reloj no avanza en incrementos fijos, sino que salta directamente al instante del suceso más próximo en una lista de sucesos futuros. En nuestro modelo, el reloj avanzará al instante de la próxima $Llegada_{Transaccion}$ o del próximo $Descubrimiento_{Bloque}$, lo que ocurra primero.
+
+Las \textit{entidades} son los objetos que fluyen a través del sistema. En este caso, las entidades primarias son las \textit{transacciones}, cada una con atributos clave como su $fee_{rate}$ y su $vsize_{bytes}$. La construcción del modelo se realizará en un \textit{Sistema de Modelado Visual Interactivo (VIMS)}, en este caso Simulink.
+
+\subsection{Teoría de colas como contrapunto}
+La teoría de colas ofrece un marco matemático para analizar sistemas de espera, utilizando métricas fundamentales como la \textit{tasa de llegada ($\lambda$)} y la \textit{tasa de servicio ($\mu$)}. El modelo M/M/1 es un pilar de esta teoría, describiendo un sistema con llegadas de Poisson, tiempos de servicio exponenciales y un único servidor con disciplina FIFO.
+
+Si bien es útil como punto de partida conceptual, el modelo M/M/1 es manifiestamente inadecuado para representar la mempool. La siguiente tabla resume las discrepancias entre los supuestos del modelo y la realidad del sistema a estudiar (Tabla \ref{tb:mempool_vs_mm1}).
+
+\begin{table}[htbp]
+    \setlength{\tabcolsep}{5pt}
+    \renewcommand{\arraystretch}{1.12}
+    \small
+    \caption{Comparación de supuestos del modelo M/M/1 vs. realidad de la Mempool.}
+    \label{tb:mempool_vs_mm1}
+    \begin{tabularx}{\textwidth}{l l Y}
+		\textbf{Supuesto M/M/1} & \textbf{Descripción} & \textbf{Validez en el funcionamiento de la Mempool} \\
+        \midrule
+        Llegadas (M) & Llegadas Poisson & \textit{Parcialmente válido con matices.} Pueden ser "rafagosas". \\
+        Servicio (M) & Servicio individual & \textit{Inválido.} El servicio es por lotes (bloques). \\
+        Servidores (1) & Un único servidor & \textit{Inválido.} Miles de mineros compiten en paralelo. \\
+        Disciplina (FIFO) & Primero en llegar & \textit{Completamente inválido.} Es una cola de prioridad por comisión. \\
+        Capacidad & Cola infinita & \textit{Inválido.} Capacidad finita, se descartan transacciones. \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+
+
+
+\subsection{Mecanismos fundamentales de la Blockchain de Bitcoin}
+Para construir un modelo fidedigno y robusto, es necesario comprender los mecanismos que gobiernan la dinámica de la mempool.
+\begin{itemize}
+    \item \textbf{Consenso por Prueba de Trabajo (Proof-of-Work):} El "servicio" en nuestro sistema es una competencia probabilística. Los mineros resuelven un puzzle criptográfico, y el primero en encontrar una solución añade el bloque. Este proceso asegura que el tiempo entre bloques siga una distribución exponencial con media de 10 minutos.
+    \item \textbf{El rol económico de las comisiones (Fees):} El espacio en un bloque es un recurso escaso. Las comisiones funcionan como un mecanismo de precios. Los usuarios ofrecen comisiones más altas para una confirmación más rápida, creando una disciplina de cola por prioridad.
+    \item \textbf{Capacidad del lote (peso del bloque):} El protocolo impone un límite máximo al "peso" de un bloque (4,000,000 WU). Un minero seleccionará transacciones con la mayor fee rate hasta alcanzar este límite.
+\end{itemize}
+
+\subsection{Diseño de Experimentos (DoE) para simulación}
+El \textit{Diseño de Experimentos (DoE)} es un enfoque estructurado para planificar y analizar las corridas de simulación. Permite entender cómo múltiples variables de entrada, o \textit{factores}, influyen en las métricas de salida, o \textit{respuestas}. Los \textit{niveles} de un factor son los valores específicos que este puede tomar. El Principio de Pareto justifica la decisión de centrarse en los factores que se presume tienen el mayor impacto. El análisis de los resultados se realizará mediante un \textit{Análisis de Varianza (ANOVA)}, utilizando la \textit{Prueba F} para evaluar la significancia estadística de los factores.
+
+\section{Metodología y desarrollo del modelo}
+
+\subsection{Arquitectura del framework metodológico}
+
+El ajuste de distribuciones de probabilidad a datos empíricos constituye un problema fundamental en simulación de eventos discretos. Para la dinámica de la mempool, este proceso es particularmente crítico debido a la alta variabilidad inherente de las variables del sistema y la necesidad de evitar sobreajuste (\textit{overfitting}) que comprometa la validez del modelo de simulación.
+
+El framework implementado integra múltiples técnicas estadísticas en una metodología robusta que previene sobreajuste y garantiza generalización. Sus componentes principales son:
+
+\subsubsection{Análisis de características previo}
+Antes del ajuste, se realiza un análisis estadístico para detectar características específicas de cada variable: alta asimetría ($|\text{skewness}| > 2$), curtosis elevada ($|\text{kurtosis}| > 7$), presencia de colas pesadas ($P_{99}/P_{95} > 2.5$), y análisis robusto de outliers mediante rango intercuartílico. Este análisis guía la preselección de familias de distribuciones teóricamente apropiadas.
+
+\subsubsection{Validación cruzada k-fold}
+Para evaluar la capacidad de generalización, se implementa validación cruzada 5-fold donde los datos se dividen en 5 subconjuntos. El modelo se ajusta en 4 subconjuntos y se evalúa en el restante usando el test Kolmogorov-Smirnov, repitiendo el proceso 5 veces. Esta técnica detecta memorización de ruido específico de la muestra \parencite{law2014simulation}.
+
+\subsubsection{Criterios de información múltiples}
+Se emplean tres criterios de información para selección de modelos:
+\begin{itemize}
+    \item \textbf{BIC (Bayesian Information Criterion):} $\text{BIC} = -2\ln(L) + k\ln(n)$ como criterio principal
+    \item \textbf{AIC (Akaike Information Criterion):} $\text{AIC} = -2\ln(L) + 2k$ para comparación \parencite{akaike1974new}
+    \item \textbf{HQIC (Hannan-Quinn Information Criterion):} $\text{HQIC} = -2\ln(L) + 2k\ln(\ln(n))$
+\end{itemize}
+donde $L$ es la verosimilitud máxima, $k$ el número de parámetros y $n$ el tamaño muestral. El BIC penaliza más fuertemente la complejidad que el AIC, favoreciendo parsimonia estadística \parencite{burnham2002model}.
+
+\subsubsection{Bootstrap para estabilidad de parámetros}
+Se implementa bootstrap con 20 muestras para evaluar la estabilidad de los parámetros estimados. La inestabilidad (coeficiente de variación > 0.3) indica ajuste frágil y constituye una señal de alerta para sobreajuste.
+
+\subsubsection{Detección automática de overfitting con fallback}
+El sistema detecta automáticamente sobreajuste mediante umbrales conservadores:
+\begin{itemize}
+    \item BIC extremadamente bajo (< -8,000) sugiere ajuste perfecto sospechoso
+    \item K-S de validación cruzada muy bajo (< 0.02) indica memorización del ruido
+    \item Inestabilidad de parámetros (CV > 0.3) señala fragilidad del ajuste
+    \item Log-verosimilitud positiva indica problemas numéricos
+\end{itemize}
+Cuando se detecta overfitting severo, el sistema aplica fallback automático a la segunda mejor distribución según criterios ajustados.
+
+\subsubsection{Selección inteligente por tipo de variable}
+El framework aplica criterios específicos según el tipo de variable:
+\begin{itemize}
+    \item \textbf{Tiempos entre llegadas:} Favorece exponencial (si baja asimetría), gamma, Weibull, y log-normal (si alta asimetría)
+    \item \textbf{Variables económicas/tamaños:} Prioriza log-normal, Pareto (si colas pesadas), y Burr (si alta curtosis)
+\end{itemize}
+
+\subsection{Criterios de evaluación estadística}
+
+La calidad del ajuste se evalúa mediante tests de bondad de ajuste estadísticamente establecidos, siguiendo la práctica estándar en simulación \parencite{law2014simulation}.
+
+\subsubsection{Test Kolmogorov-Smirnov}
+El estadístico K-S mide la máxima discrepancia entre la función de distribución empírica del conjunto de validación y la distribución teórica ajustada en entrenamiento: $D_n = \sup_x |F_n(x) - F(x)|$ \parencite{massey1951kolmogorov}. 
+
+El test proporciona una decisión binaria basada en el p-valor: si $p < 0.05$, se rechaza la hipótesis nula de que los datos siguen la distribución especificada. Para simulación, se considera \textbf{aceptable} una distribución cuando $p \geq 0.05$, indicando que no hay evidencia estadística suficiente para rechazar el ajuste al nivel de significancia del 5\%.
+
+\subsubsection{Criterios de información para selección de modelos}
+Los criterios BIC y AIC ya fueron introducidos anteriormente (Sección Metodología). Aquí se emplean únicamente de forma comparativa: BIC como criterio principal por su mayor penalización a la complejidad y AIC como referencia secundaria. Se reporta $\Delta BIC$ respecto de la mejor alternativa para cuantificar evidencia relativa.
+
+\subsubsection{Criterio de aceptabilidad para simulación}
+En muestras grandes (orden $10^4$ observaciones) las pruebas de bondad de ajuste tienden a rechazar casi cualquier modelo paramétrico debido a su alta potencia asintótica: discrepancias pequeñas se traducen en $p$ muy bajos. Por ello se adopta un criterio jerárquico pragmático:
+\begin{enumerate}
+    \item \textbf{Paso 1 (Discrepancia relativa):} Comparar el estadístico $D$ de K-S entre candidatas; se prefieren valores sustancialmente menores respecto a alternativas (no se exige $p \geq 0.05$ cuando todas son rechazadas).
+    \item \textbf{Paso 2 (Parsimonia):} Seleccionar el menor BIC dentro del subconjunto con $D$ competitivo ($\Delta BIC > 10$ frente a rivales se considera evidencia fuerte).
+    \item \textbf{Paso 3 (Estabilidad):} Confirmar CV de parámetros (bootstrap de 20 réplicas) $\leq 0.3$. Si CV > 0.3 pero el modelo domina en BIC y no existen alternativas estables cercanas, se clasifica como \textit{aproximación operativa} y se documenta la inestabilidad (caso Burr en tamaños).
+    \item \textbf{Paso 4 (Coherencia teórica):} Validar que la familia elegida es consistente con mecanismos generativos plausibles (multiplicatividad, colas pesadas, mezclas latentes, etc.).
+\end{enumerate}
+Este enfoque refleja la práctica en simulación cuando la aceptación estricta por p-valor es inalcanzable sin sacrificar interpretabilidad. Se reporta siempre $D$, BIC, y CV para transparencia.
+
+\subsection{Adquisición y análisis de datos empíricos}
+La fidelidad de un modelo de simulación depende críticamente de la calidad de sus datos de entrada. El primer paso consistió en la captura de datos empíricos de la mempool de Bitcoin, para lo cual se desarrolló un script en Python robusto con lógica de reconexión automática. Este script, utilizando la librería \texttt{websockets}, establece una conexión en tiempo real con el endpoint público de \texttt{blockchain.info}, suscribiéndose al flujo de transacciones no confirmadas. Este enfoque metodológico es crucial, ya que permite generar un timestamp de alta precisión en el momento exacto de la recepción de cada transacción, garantizando una medición fiel de los tiempos entre llegadas.
+
+Se preservaron outliers extremos (no se aplicó truncamiento) porque constituyen parte estructural de la dinámica de ráfagas y pausas del sistema y afectan la probabilidad de congestión. Sólo se descartaron (si aparecieron) registros con campos nulos o inconsistentes (ninguno tras validación). Esta decisión favorece un ajuste que capture colas y volatilidad operativa reales, a expensas de p-valores formales más bajos.
+
+La recolección de datos se planificó en dos sesiones estratégicas para capturar estados operativos diferentes de la red. La primera toma de datos, correspondiente al escenario de \textit{baja congestión}, se realizó durante una hora completa en la madrugada de Argentina (05:40 a 06:40 ART), un período que coincide con un valle de actividad en los mercados de América y Europa. Una segunda toma se realizó en el pico de actividad global (11:01 a 12:01 ART) para capturar el escenario de \textit{alta congestión}. A continuación, se detalla el análisis de ambos escenarios.
+
+\subsubsection{Resultados del análisis de distribuciones (Baja Congestión)}
+Los siguientes resultados se obtuvieron del análisis del dataset de baja congestión, compuesto por 15,609 transacciones (tamaños y comisiones) y 12,340 intervalos entre llegadas, utilizando la metodología robusta descrita.
+
+\paragraph{Tiempos entre llegadas:}
+Persisten asimetría extrema (skewness = 20.958) y curtosis muy alta (887.065), con 162 outliers. La distribución \textit{Inverse Gamma} (BIC = -23846.82) mantiene clara superioridad frente a exponencial, gamma y Weibull al reducir la discrepancia simultáneamente en colas corta y larga; validación cruzada arroja $D = 0.1457$ (media) con alta estabilidad (CV parámetros = 0.0180). La Figura \ref{fig:llegadas} muestra ajuste y Q-Q.
+
+\begin{figure}[htbp!]
+    \centering
+    \begin{subfigure}[b]{0.48\textwidth}
+        \includegraphics[width=\textwidth]{figures/tiempo_entre_llegadas_segundos_low.png}
+        \caption{Histograma y ajuste Inverse Gamma}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.48\textwidth}
+        \includegraphics[width=\textwidth]{figures/final/interarrivals_low_qq.png}
+        \caption{Diagnóstico Q-Q}
+    \end{subfigure}
+    \caption{Intervalos entre llegadas (baja congestión): ajuste Inverse Gamma y diagnóstico Q-Q.}
+    \label{fig:llegadas}
+\end{figure}
+
+\paragraph{Tasas de comisión:}
+La nueva corrida revela estructura aún más pesada en las colas extremas que degradó el ajuste log-normal previo; la \textit{Johnson SU} (BIC = 39774.12) reemplaza a la Log-Normal y ofrece mejor penalización-complejidad pese a un K-S moderado ($D = 0.1091$). La mayor flexibilidad (transformación hiperbólica) captura distorsiones simultáneas en colas baja y alta. CV parámetros en rango estable (no reportado alto). Figura \ref{fig:comisiones} actualizada para reflejar Johnson SU.
+
+\begin{figure}[htbp!]
+    \centering
+    \begin{subfigure}[b]{0.48\textwidth}
+        \includegraphics[width=\textwidth]{figures/tasa_comision_low_v2.png}
+        \caption{Histograma y ajuste Johnson SU}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.48\textwidth}
+        \includegraphics[width=\textwidth]{figures/final/feerate_low_qq.png}
+        \caption{Diagnóstico Q-Q}
+    \end{subfigure}
+    \caption{Fee rate (baja congestión): ajuste Johnson SU y diagnóstico Q-Q (sustituye a Log-Normal previa).}
+    \label{fig:comisiones}
+\end{figure}
+
+\paragraph{Tamaños de transacción:}
+Con la ejecución más reciente el mejor modelo único pasa a ser \textit{Johnson SU} (BIC = 189801.83; KS $D = 0.1503$) sustituyendo a Burr y reduciendo tanto BIC como discrepancia. La estabilidad mejora sustancialmente (CV medio = 0.1830 frente a 0.8651 previo), atenuando la señal de mezcla latente obligatoria. No obstante se evaluó segmentación exploratoria (corte 300 bytes) cuyos resultados se resumen más adelante; la Figura \ref{fig:tamanos} se mantiene como diagnóstico del ajuste único Johnson SU.
+
+\begin{figure}[htbp!]
+    \centering
+    \includegraphics[width=1\textwidth]{modelo_segmentado_tam_transaccion_low.png}
+    \includegraphics[width=1\textwidth]{qq_exacto_segmentado_tam_transaccion_low.png}
+    \caption{Tamaños de transacción (baja congestión): modelo único Johnson SU y Q-Q exacto; incluye comparación segmentada exploratoria ($c=300$ bytes).}
+    \label{fig:tamanos}
+\end{figure}
+
+\paragraph{Segmentación exploratoria (baja congestión).}
+Se aplicó la misma lógica de segmentación (corte 300 bytes) usada en alta congestión. El peso del segmento pequeño fue 54.76\% y del grande 45.24\%. Ambos segmentos fueron modelados por Johnson SU (sin cambio de familia). Si bien el BIC de la mezcla (156397.06) mejora fuertemente frente al modelo único (189801.83) con $\Delta BIC = -33404.77$, la inestabilidad extrema del segmento grande (KS $D = 0.5792$, CV = 0.8922) indica sobreajuste/estructuras no paramétricas en esa partición, volviendo el beneficio estadístico poco confiable para generación. Se documenta el hallazgo pero se adopta para simulación el modelo único Johnson SU por estabilidad global.
+
+\begin{table}[htbp]
+    \setlength{\tabcolsep}{5pt}
+    \renewcommand{\arraystretch}{1.12}
+    \small
+    \caption{Segmentación tamaños (baja congestión, corte 300 bytes) vs modelo único.}
+    \label{tb:segmentacion_size_low}
+    \begin{tabularx}{\textwidth}{l l l c c c c}
+        	oprule
+        	extbf{Modelo} & \textbf{Segmento} & \textbf{Distribución} & \textbf{KS $D$} & \textbf{BIC} & \textbf{CV} & \textbf{Peso} \\
+        \midrule
+        Único & Global & Johnson SU & 0.1503 & 189801.83 & 0.1830 & 1.0000 \\
+        Segmentado & $x\le 300$ & Johnson SU & 0.1841 & 72460.26 & 0.0198 & 0.5476 \\
+        Segmentado & $x>300$ & Johnson SU & 0.5792 & 64800.67 & 0.8922 & 0.4524 \\
+        \midrule
+        \multicolumn{3}{l}{Mezcla (BIC global)} & -- & 156397.06 & -- & -- \\
+        \multicolumn{3}{l}{$\Delta BIC = -33404.77$} & & & & \\
+        \bottomrule
+    \end{tabularx}
+    \vspace{0.15cm}
+    \begin{minipage}{\textwidth}
+        \footnotesize \textbf{Nota:} Aunque la reducción de BIC es enorme, el KS y CV del segmento grande muestran ajuste no fiable; se privilegia robustez sobre mejora nominal de verosimilitud.
+    \end{minipage}
+\end{table}
+
+\paragraph{Interpretación metodológica de p-valores muy bajos:}
+La potencia elevada del test con gran $n$ mantiene p-valores diminutos incluso para ajustes útiles. Se enfatiza comparación relativa de $D$, parsimonia (BIC) y estabilidad; adicionalmente se descarta segmentación baja por inestabilidad severa en la cola.
+
+\subsubsection{Parámetros para el modelo de simulación (Baja Congestión)}
+La Tabla \ref{tb:parametros_simulink} resume los parámetros y métricas clave.
+
+\begin{table}[htbp]
+    \setlength{\tabcolsep}{5pt}
+    \renewcommand{\arraystretch}{1.12}
+    \small
+    \caption{Parámetros y métricas de ajuste (baja congestión, modelos únicos adoptados).}
+    \label{tb:parametros_simulink}
+    \begin{tabularx}{\textwidth}{l l Y c c}
+        	extbf{Variable} & \textbf{Distribución} & \textbf{Parámetros (resumidos)} & $D$ K-S & CV Bootstrap \\
+        \midrule
+        Intervalos (s) & Inverse Gamma & a: 0.521501; loc: -0.001508; scale: 0.007814 & 0.1457 & 0.0180 \\
+        Fee rate (sats/vB) & Johnson SU & (omiso por extensión) & 0.1091 & (estable) \\
+        Tamaño (bytes) & Johnson SU & (omiso por extensión) & 0.1503 & 0.1830 \\
+        \bottomrule
+    \end{tabularx}
+    \vspace{0.15cm}
+    \begin{minipage}{\textwidth}
+        \footnotesize
+        	\textbf{Nota:} $D$ corresponde al estadístico K-S promedio en validación cruzada 5-fold. p-valores nominales muy bajos obedecen al gran tamaño muestral; la decisión práctica se apoya en comparación relativa de discrepancias, parsimonia (BIC) y estabilidad. CV alto en Burr sugiere explorar modelos de mezcla en trabajos futuros.
+    \end{minipage}
+\end{table}
+
+\subsubsection{Resultados del análisis de distribuciones (Alta Congestión)}
+Los siguientes resultados se obtuvieron del análisis del dataset de alta congestión, compuesto por 12,904 transacciones, utilizando la metodología robusta descrita en la subsección anterior.
+
+\paragraph{Tiempos entre llegadas:}
+Se registra asimetría marcada y curtosis elevada, con presencia de intervalos extremadamente cortos intercalados con lapsos más prolongados típicos de ráfagas de validación y propagación. La distribución \textit{Inverse Gamma} fue seleccionada como mejor modelo (BIC = -30148.01) con desempeño consistente en validación cruzada ($D = 0.14036 \pm 0.00752$) y parámetros altamente estables (CV bootstrap = 0.0139), lo que indica robustez frente a re-muestreos. El valor de $D$ es comparable al obtenido en baja congestión, sugiriendo que la dinámica de llegada mantiene una estructura de variabilidad relativa similar aunque con mayor densidad de intervalos cortos. La Figura \ref{fig:llegadas_high} muestra el ajuste y diagnóstico Q-Q.
+\begin{figure}[htbp!]
+    \centering
+    \begin{subfigure}[b]{0.48\textwidth}
+        \includegraphics[width=\textwidth]{figures/tiempo_entre_llegadas_segundos_high.png}
+        \caption{Histograma y ajuste Inverse Gamma}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.48\textwidth}
+        \includegraphics[width=\textwidth]{figures/final/interarrivals_high_qq.png}
+        \caption{Diagnóstico Q-Q}
+    \end{subfigure}
+    \caption{Intervalos entre llegadas (alta congestión): ajuste Inverse Gamma y diagnóstico Q-Q.}
+    \label{fig:llegadas_high}
+\end{figure}
+
+\paragraph{Tasas de comisión:}
+Se observa asimetría extrema y curtosis muy elevada reflejando presión competitiva por inclusión en bloques. La distribución \textit{Log-Normal} fue seleccionada (BIC = 50917.75) con un ajuste muy consistente ($D = 0.06681 \pm 0.00704$) y parámetros de alta estabilidad (CV = 0.0101). El bajo $D$ relativo y la parsimonia frente a modelos de cuatro parámetros sustentan su elección para representar la variabilidad multiplicativa y la formación de colas pesadas moderadas en períodos de congestión. La Figura \ref{fig:comisiones_high} ilustra el ajuste y diagnóstico.
+
+\begin{figure}[htbp!]
+    \centering
+    \begin{subfigure}[b]{0.48\textwidth}
+        \includegraphics[width=\textwidth]{figures/tasa_comision_high_v2.png}
+        \caption{Histograma y ajuste Log-Normal}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.48\textwidth}
+        \includegraphics[width=\textwidth]{figures/final/feerate_high_qq.png}
+        \caption{Diagnóstico Q-Q}
+    \end{subfigure}
+    \caption{Fee rate (alta congestión): ajuste Log-Normal y diagnóstico Q-Q (parsimonioso frente a alternativas más complejas).}
+    \label{fig:comisiones_high}
+\end{figure}
+
+\paragraph{Tamaños de transacción:}
+Se mantiene un patrón de heterogeneidad estructural con mezcla implícita de subpoblaciones (transacciones simples vs. agrupadas) y colas muy pesadas. La distribución \textit{Burr} fue seleccionada (BIC = 204927.71) con $D = 0.19528 \pm 0.03142$. El CV elevado (0.8507) en el bootstrap de parámetros indica inestabilidad y sugiere que la Burr actúa como aproximación agregada a una mezcla latente no modelada explícitamente. Pese a ello, su menor BIC relativo y flexibilidad justifican su uso operativo en esta fase, registrándose como línea futura la exploración de modelos de mezcla o segmentación por rangos de tamaño. La Figura \ref{fig:tamanos_high} muestra el ajuste.
+\begin{figure}[htbp!]
+    \centering    
+    \includegraphics[width=1\textwidth]{modelo_segmentado_tam_transaccion_high.png}
+    \includegraphics[width=1\textwidth]{qq_exacto_segmentado_tam_transaccion_high.png}
+    \caption{Tamaños de transacción (alta congestión): modelo único Johnson SU vs segmentación adoptada ($c=300$ bytes: Johnson SU + Pareto) con Q-Q exacto de la mezcla.}
+    \label{fig:tamanos_high}
+\end{figure}
+
+\paragraph{Segmentación exploratoria de tamaños (alta congestión).}
+Debido a la inestabilidad paramétrica del ajuste Burr (CV=0.8507) y a la evidencia de heterogeneidad (transacciones pequeñas frecuentes vs. un subconjunto de gran tamaño), se evaluó una segmentación discreta por un punto de corte $c$. Para cada candidato se ajustaron distribuciones independientes a $x\le c$ y $x>c$, construyendo luego la mezcla empírica $f_{mix}(x)=w_s f_s(x)+w_l f_l(x)$ y calculando $\text{BIC}_{mix}=-2\ell_{mix}+(k_s+k_l+1)\ln(n)$. El mejor resultado se obtuvo con $c=300$ bytes, reduciendo drásticamente BIC y la discrepancia en la cola.
+
+\begin{table}[htbp]
+    \setlength{\tabcolsep}{5pt}
+    \renewcommand{\arraystretch}{1.12}
+    \small
+    \caption{Segmentación de tamaños ($c=300$ bytes) vs. modelo único (alta congestión).}
+    \label{tb:segmentacion_size}
+    \begin{tabularx}{\textwidth}{l l l c c c c}
+        	oprule
+        	extbf{Modelo} & \textbf{Segmento} & \textbf{Distribución} & \textbf{KS $D$} & \textbf{BIC} & \textbf{CV} & \textbf{Peso} \\
+        \midrule
+        Único & Global & Johnson SU & 0.1669 & 197065.72 & 0.7334 & 1.0000 \\
+        Segmentado & $x\le 300$ & Johnson SU & 0.1623 & 87342.87 & 0.0160 & 0.6275 \\
+        Segmentado & $x>300$ & Pareto & 0.0835 & 83261.96 & 0.0509 & 0.3725 \\
+        \midrule
+        \multicolumn{3}{l}{Mezcla (BIC global)} & -- & 191504.48 & -- & -- \\
+        \multicolumn{3}{l}{$\Delta BIC = -5561.24$ (mejora decisiva)} & & & & \\
+        \bottomrule
+    \end{tabularx}
+    \vspace{0.15cm}
+    \begin{minipage}{\textwidth}
+        \footnotesize \textbf{Nota:} El punto de corte $c=300$ reduce drásticamente el BIC y la discrepancia en la cola (KS $D$ segmento grande = 0.0835) y elimina la inestabilidad global (CV global 0.7334 \textrightarrow{} CV segmentados $<0.06$). La mejora (|$\Delta BIC$| $\gg 10$) constituye evidencia decisiva.
+    \end{minipage}
+\end{table}
+
+La mezcla segmentada se adopta como generador de tamaños para simulaciones de alta congestión; futuras extensiones considerarán mezclas paramétricas continuas y dependencia conjunta con la fee rate.
+
+\subsubsection{Parámetros para el modelo de simulación (Alta Congestión)}
+
+La Tabla \ref{tb:parametros_simulink_high} resume los parámetros y métricas clave de las distribuciones seleccionadas mediante la metodología robusta para el escenario de alta congestión.
+
+\begin{table}[htbp]
+    \setlength{\tabcolsep}{4pt}
+    \renewcommand{\arraystretch}{1.12}
+    \small
+    \caption{Parámetros y métricas de ajuste (alta congestión).}
+    \label{tb:parametros_simulink_high}
+    \begin{tabularx}{\textwidth}{l l Y c c}
+        \textbf{Variable} & \textbf{Distribución} & \textbf{Parámetros} & $D$ K-S (media $\pm$ sd) & CV Bootstrap \\
+        \midrule
+    Intervalos (s) & Inverse Gamma & a: 0.565951; loc: -0.001338; scale: 0.008808 & $0.14036 \pm 0.00752$ & 0.0139 \\
+    Fee rate (sats/vB) & Log-Normal & s: 0.996156; loc: 0.309949; scale: 1.162781 & $0.06681 \pm 0.00704$ & 0.0101 \\
+    Tamaño (bytes) & Burr & c: 2.279095; d: 4265.918422; loc: 69.887150; scale: 4.163973 & $0.19528 \pm 0.03142$ & 0.8507 \\
+        \bottomrule
+    \end{tabularx}
+    \vspace{0.15cm}
+    \begin{minipage}{\textwidth}
+        \footnotesize
+        	\textbf{Nota:} $D$ corresponde al estadístico K-S promedio en validación cruzada 5-fold. p-valores nominales muy bajos se atribuyen al gran tamaño muestral; la decisión práctica se basa en magnitud relativa de $D$, parsimonia (BIC) y estabilidad. CV alto en tamaño (Burr) sugiere mezcla latente y motiva exploración futura de modelos de mezcla o segmentación.
+    \end{minipage}
+\end{table}
+
+
+\subsection{Arquitectura del modelo en Simulink/SimEvents}
+Se implementó un modelo completo de simulación de eventos discretos utilizando las capacidades de SimEvents en Simulink.
+
+\subsection{Verificación y validación del modelo}
+Se verificó la lógica interna del modelo y se validaron sus resultados contra datos del sistema real mediante pruebas estadísticas rigurosas.
+
+\section{Simulación y análisis de resultados}
+\subsection{Diseño del Experimento de simulación}
+Se diseñó un experimento factorial completo definiendo los factores principales, sus niveles de variación, las respuestas de interés y el número de réplicas por combinación.
+
+\subsection{Análisis estadístico con ANOVA}
+Se aplicó un análisis de varianza (ANOVA) para evaluar la significancia estadística de los factores e interacciones identificados.
+
+\subsection{Interpretación gráfica de los resultados}
+Los resultados se visualizaron mediante gráficos de efectos principales e interacciones para facilitar la interpretación de los hallazgos.
+
+\section{Conclusiones}
+\subsection{Síntesis de los hallazgos principales}
+El estudio desarrolló un framework robusto de ajuste estadístico y una arquitectura de simulación que caracterizan de forma consistente la dinámica de la mempool bajo condiciones de baja y alta congestión. Se identificó que: (i) los intervalos entre llegadas se modelan adecuadamente con una Inverse Gamma estable en ambos escenarios; (ii) las tasas de comisión siguen un patrón multiplicativo capturado por una Log-Normal parsimoniosa y estable; y (iii) los tamaños de transacción exhiben heterogeneidad latente que se modela mejor mediante segmentación con un punto de corte $c=300$ bytes, lo que reduce decisivamente el BIC global ($\Delta BIC = -5561.24$) y estabiliza parámetros (CV global 0.7334 frente a CV segmentados $<0.06$). Esta mejora implica una representación más fiable de la cola pesada, fundamental para analizar riesgo de congestión y tiempos de confirmación.
+
+\subsection{Limitaciones del modelo de simulación}
+Persisten simplificaciones: (i) no se modela correlación temporal fina ni estacionalidad intrahoraria; (ii) la segmentación aplica un único corte fijo en lugar de una mezcla continua optimizada; (iii) no se capturan dependencias conjuntas entre fee rate y tamaño (se asume independencia en la generación); y (iv) el bootstrap se limita a 20 réplicas como diagnóstico rápido, insuficiente para intervalos de confianza estrechos.
+
+\subsection{Propuestas para investigaciones futuras}
+Líneas futuras incluyen: (i) introducción de modelos de mezcla paramétrica o clustering para tamaños (p.ej. Lognormal-Pareto híbrido); (ii) modelado conjunto fee rate–tamaño mediante cópulas o regresión condicional; (iii) incorporación de mecanismos de reemplazo de transacciones (RBF) y estrategias diferenciadas de mineros; (iv) análisis de sensibilidad ante choques exógenos en la tasa de llegada; y (v) ampliación del bootstrap y validación cruzada estratificada para cuantificar incertidumbre de parámetros con mayor resolución.
+
+
+% (Apéndice eliminado a pedido: las figuras ya están integradas en las secciones de resultados.)
+
+\section{Acknowledgement}
+Agradecimientos al profesor...
+
+\section{Author contributions}
+Al ser un trabajo de autoría única, Simon Ocampo es responsable de la conceptualización, metodología, software, validación, análisis formal, investigación, curación de datos, redacción del borrador original, y visualización.
+
+\section{Funding statement}
+Esta investigación no recibió financiación externa.
+
+\section{Open data statement}
+Los conjuntos de datos generados y analizados durante el presente estudio, así como el código fuente del script de captura y del modelo de simulación, estarán disponibles en un repositorio público (ej. GitHub) tras la publicación.
+
+\section{Reproducibility statement}
+La reproducibilidad de esta investigación está garantizada mediante la disponibilidad del código fuente del script de captura de datos (Python) y el archivo del modelo de simulación ($.slx$ para Simulink) en el repositorio mencionado en la declaración de datos abiertos.
+
+\printbibliography
+
+\end{document}
+
