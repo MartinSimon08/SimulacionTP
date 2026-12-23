@@ -1,0 +1,45 @@
+//!
+// analisis_jmp.jsl
+// Script de analisis exploratorio, bondad de ajuste y ANOVA en JMP
+// Trabajo Final - Simulacion (Comision S42, UTN FRLP)
+// Autores: Forlini, Simon Martin & Vetere, Ulises
+
+Names Default To Here( 1 );
+
+// 1. Ajuste y frecuencias de DocServiceTime (N = 60.000)
+dt1 = Open( "ajuste_distribuciones.jmp" );
+dt1 << Distribution(
+    Nominal Distribution( Column( :DocServiceTime_Ord ), Frequencies( 1 ) ),
+    Continuous Distribution( Column( :DocServiceTime ), Fit Exponential( Goodness of Fit( 1 ) ) )
+);
+
+// 2. ANOVA unifactorial, Levene/Brown-Forsythe y Welch sobre dataset base
+dt2 = Open( "anova_escenarios.jmp" );
+dt2 << Oneway(
+    Y( :Wq_Mean ),
+    X( :NumDoctors ),
+    Means( 1 ),
+    Unequal Variances( 1 ),
+    Where( :PeakLimit == 240 )
+);
+dt2 << Oneway(
+    Y( :Wq_Mean ),
+    X( :PeakLimit ),
+    Means( 1 ),
+    Unequal Variances( 1 ),
+    Where( :NumDoctors == 2 )
+);
+
+// 3. ANOVA Factorial 4x3 e Interaction Plot sobre 600 corridas de Simulink
+dt3 = Open( "doe_factorial_simulink.jmp" );
+dt3 << Fit Model(
+    Y( :Wq_Mean ),
+    Effects( :NumDoctors, :PeakLimit, :NumDoctors * :PeakLimit ),
+    Personality( "Standard Least Squares" ),
+    Emphasis( "Minimal Report" ),
+    Run(
+        :Wq_Mean << {Summary of Fit( 1 ), Analysis of Variance( 1 ),
+        Parameter Estimates( 0 ), Effect Tests( 1 ),
+        {:NumDoctors * :PeakLimit << {Least Squares Means Table( 1 ), LSMeans Plot( 1 )}}}
+    )
+);
